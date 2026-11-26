@@ -3,7 +3,7 @@
 Earlier results (`r = -0.193` live, `r = -0.601` simulation) came from a pooled multi-symbol file polled on a fixed rotation with an undocumented volatility definition. They're withdrawn until re-run. See `data/legacy/README.md`.
 
 ## What this tests
-Whether Shannon entropy of price-move actions tracks realized volatility. Exploratory measurement only—not a predictor.
+Whether Shannon entropy of price-move actions tracks realized volatility. Exploratory measurement only! not a predictor.
 
 ## Definitions
 - **Action** (`accumulator.cpp`): per symbol vs. the prior snapshot—up = `1` (buy), down = `2` (sell), flat = `0` (hold).
