@@ -1,27 +1,32 @@
 # Shannon Entropy Market Analysis
 
-Earlier results (`r = -0.193` live, `r = -0.601` simulation) came from a pooled multi-symbol file polled on a fixed rotation with an undocumented volatility definition. They're withdrawn until re-run. See `data/legacy/README.md`.
+Earlier results (`r = -0.193` live, `r = -0.601` simulation) came from a pooled multi-symbol file polled on a fixed rotation with an undocumented volatility definition. They are withdrawn until re-run. See `data/legacy/README.md`.
 
-## What this tests
-Whether Shannon entropy of price-move actions tracks realized volatility. Exploratory measurement only! not a predictor.
+## What This Tests
+
+Whether Shannon entropy of price-move actions tracks realized volatility. This is exploratory measurement only, not a predictive model.
 
 ## Definitions
-- **Action** (`accumulator.cpp`): per symbol vs. the prior snapshot—up = `1` (buy), down = `2` (sell), flat = `0` (hold).
-- **Entropy** (`visualize_entropy.py`): `H = -Σ p_i log2 p_i` over window action counts, maxing at `log2(3) = 1.585` bits when counts are equal.
-- **Volatility** (`visualize_entropy.py`): sample std of consecutive log returns in non overlapping windows (default).
-- Because entropy and volatility come from the same returns, some correlation is mechanical; a permutation control measures how much.
 
-## Synthetic check (`entropy.cpp`)
+- **Action** (`accumulator.cpp`): Per symbol vs. the prior snapshot—up = `1` (buy), down = `2` (sell), flat = `0` (hold).
+- **Entropy** (`visualize_entropy.py`): $H = -\sum_i p_i \log_2(p_i)$ over window action counts, reaching $\log_2(3) \approx 1.585\text{ bits}$ when counts are uniform.
+- **Volatility** (`visualize_entropy.py`): Sample standard deviation of consecutive log returns over non-overlapping windows by default.
+
+Because entropy and volatility derive from the same return series, some correlation is expected mechanically; a permutation control estimates how much arises by chance.
+
+## Synthetic Check (`entropy.cpp`)
+
 | Window | Actions | Entropy (bits) | Note |
-| --- | --- | --- | --- |
-| 1 | `[0,0,1,2,2,0,1]` | 1.557 | 3/2/2 counts |
-| 2 | `[0,0,0,0,0,0,0]` | 0.000 | all hold |
-| 3 | `[0,1,2,0,1,2,0]` | 1.557 | 3/2/2 counts (not max) |
-| 4 | `[0,1,2,0,1,2]` | 1.585 | uniform = `log2(3)` |
+| --- | --- | ---: | --- |
+| 1 | `[0,0,1,2,2,0,1]` | 1.557 | 3 hold, 2 buy, 2 sell |
+| 2 | `[0,0,0,0,0,0,0]` | 0.000 | All hold |
+| 3 | `[0,1,2,0,1,2,0]` | 1.557 | 3 hold, 2 buy, 2 sell (not max) |
+| 4 | `[0,1,2,0,1,2]` | 1.585 | Uniform = $\log_2(3)$ |
 
-*(The old README wrongly listed `1.251` and `1.585` for windows 1 and 3.)*
+*(Earlier notes listed `1.251` and `1.585` for windows 1 and 3.)*
 
 ## Run
+
 ```bash
 g++ -std=c++17 -Wall -Wextra -o entropy entropy.cpp && ./entropy
 g++ -std=c++17 -o accumulator accumulator.cpp      # needs nlohmann/json
@@ -41,7 +46,7 @@ Output reports per asset: `r`, 95% block-bootstrap CI, permutation-null band and
 Target: 1–2 weeks during US hours (15:30–22:00 CET), covering at least one high-volatility event (e.g., TSLA earnings or a macro print).
 
 ## Results
-Session date: [fill — confirmed US trading day; 2026-02-16 was Presidents' Day]
+Session date: [fill at specific date]
 
 Per-asset `r` (CI): [fill]
 
