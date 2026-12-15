@@ -1,6 +1,5 @@
 # Shannon Entropy & Market Analysis
 
-Earlier results (`r = -0.193` live, `r = -0.601` simulation) came from a pooled multi-symbol file polled on a fixed rotation with an undocumented volatility definition. They are withdrawn until re-run. See `data/legacy/README.md`.
 
 Exploratory pipeline for measuring base-2 Shannon entropy ($H(X)$) of discrete price-move states (`0 = HOLD`, `1 = BUY`, `2 = SELL`) across live market tickers and comparing it against realized return volatility. Exploratory measurement only—not a trading signal or predictor.
 
