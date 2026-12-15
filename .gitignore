@@ -1,3 +1,26 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Compiled C++ binaries & object files
+*.o
+*.out
+*.dSYM/
+accumulator
+market_mapping
+
+# Data & generated charts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.png
+
+# Local secrets & OS metadata
 .env
-# csvs
-*.csv   
+.DS_Store
