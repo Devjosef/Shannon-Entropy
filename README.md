@@ -68,6 +68,7 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_entropy.cpp -o test
 source .venv/bin/activate
 python3 tests/test_entropy_pipeline.py
 ```
+
 ## Results
 
 - **Collection run:** 2026-12-15, 50 loops (`window=15`, `n_windows=35` per symbol, 50 data rows per CSV)
